@@ -211,6 +211,32 @@ body.m.collab [data-block]>.bx,body.m.collab [data-block]>.be{display:flex}
 body.m .bx,body.m .be{width:26px;height:26px;font-size:13px}
 body.m .be{right:32px}
 body.m .drawer{width:100vw}
+.pager{overflow:hidden;touch-action:pan-y;width:100%}
+.track{display:flex;align-items:flex-start;will-change:transform}
+.panel{flex:0 0 100%;min-width:0;min-height:420px}
+.mtabs button{position:relative}
+.fchips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
+.fchips::-webkit-scrollbar{height:0}
+.fchips .chip{flex:0 0 auto;margin:0}
+.olist{background:#F3F4F6;padding:10px 10px 4px;min-height:calc(100dvh - 200px)}
+.ocard{background:#fff;border-radius:12px;padding:12px;margin-bottom:10px}
+.oh{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:8px}
+.opill{font-size:11.5px;font-weight:700;border-radius:99px;padding:2px 9px}
+.orow{display:flex;gap:10px;align-items:center}
+.oth{width:64px;height:64px;border-radius:8px;background:#F2F1EE;display:grid;place-items:center;flex-shrink:0}
+.ot{font-size:12.5px;color:#444;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.osum{text-align:right;font-size:12.5px;color:#555;margin:8px 0 6px}
+.osum b{font-size:15px;color:#111}
+.oinfo{font-size:12px;color:#555;background:#F7F7F8;border-radius:8px;padding:7px 9px;margin-top:6px}
+.ostep{display:flex;margin-top:8px}
+.ostep div{flex:1;text-align:center;font-size:10.5px;color:#999}
+.ostep i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#eee;margin:0 auto 3px;font-style:normal;font-size:11px}
+.ostep .d{color:#15803D}.ostep .d i{background:#16A34A;color:#fff}
+.ostep .n{color:var(--th);font-weight:700}.ostep .n i{background:var(--th);color:#fff}
+.obtn{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
+.obtn button{height:32px;padding:0 14px;border-radius:99px;border:1px solid #ccc;background:#fff;font-size:12.5px}
+.obtn button.p{background:var(--th);border-color:var(--th);color:#fff}
+.oend{text-align:center;font-size:11px;color:#aaa;padding:6px 0 12px}
 /* 規格卡 */
 .spec{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
 .spec-h{padding:14px 16px;border-bottom:1px solid var(--border)}
@@ -287,7 +313,7 @@ body.m .drawer{width:100vw}
    ===================================================================== */
 const SCREENS=[
  {role:'buyer',id:'B0',name:'我的購買鏈路',src:'實機截圖 11/28',wave:'一',fn:'myBuyer',
-  need:['「我的」頂部切換：買家模式｜賣家模式','買家模式：頭像 → 優惠券｜我的收藏｜我的議價｜追蹤中 → 我的購買 4 格 → 最近瀏覽','點任一格進「我的購買」並停在同名分頁；查看全部停在待付款','分頁 7 個：待付款｜待出貨｜鑑定中｜待收貨｜已完成｜取消｜退貨／退款'],
+  need:['「我的」頂部切換：買家模式｜賣家模式','買家模式：頭像 → 優惠券｜我的收藏｜我的議價｜追蹤中 → 我的購買 4 格 → 最近瀏覽','點任一格進「我的購買」並停在同名分頁；查看全部停在待付款','分頁 7 個：待付款｜待出貨｜鑑定中｜待收貨｜已完成｜取消｜退貨／退款；可左右滑，分頁列跟著移動','每個分頁列訂單卡：賣家、狀態、商品、合計、提示（倒數、物流、鑑定進度）與對應按鈕'],
   ac:[['點「鑑定中」','停在鑑定中分頁，分頁依序 7 個'],['沒有訂單','顯示「這裡空空的」']]},
  {role:'buyer',id:'B1',name:'首頁類別左右滑頁',src:'P17、P18',wave:'二',fn:'home',
   need:['類別列與商品區連動，點選或左右滑切換，不跳新頁','每類頂端排序列，先熱門品牌，再商品'],
@@ -320,7 +346,7 @@ const SCREENS=[
   need:['收藏入口顯示自己的收藏數','我的收藏：方案一（保留篩選）或方案二（分類標籤），待老闆決定'],
   ac:[['收藏 1 件','數字 +1'],['取消全部','數字歸 0 不顯示']]},
  {role:'seller',id:'C0',name:'我的銷售鏈路',src:'實機截圖 11/28',wave:'一',fn:'mySeller',
-  need:['數據列 → 我的商品｜訂單撥款｜議價｜優惠券管理 → 我的銷售 4 格 → 賣場管理','賣家第 4 格是「已完成」（買家是「待收貨」）','分頁 7 個，與買家相同'],
+  need:['數據列 → 我的商品｜訂單撥款｜議價｜優惠券管理 → 我的銷售 4 格 → 賣場管理','賣家第 4 格是「已完成」（買家是「待收貨」）','分頁 7 個，與買家相同，可左右滑','已完成的訂單顯示撥款狀態與金額'],
   ac:[['點「已完成」','停在已完成分頁'],['沒開通金流點訂單撥款','提示先開通']]},
  {role:'seller',id:'C6',name:'發文面板刪「要發什麼」',src:'P26',wave:'一',fn:'plus',
   need:['按「＋」彈出面板，不顯示「要發什麼」標題'],ac:[['按底欄「＋」','面板沒有標題']]},
@@ -381,7 +407,7 @@ const emptyBox=t=>`<div class="empty"><div class="closet"></div>${t||'這裡空�
    ===================================================================== */
 const SC={};
 SC.myBuyer=()=>{
-  if(V.sub==='orders')return hd('我的購買','home')+`<div class="mtabs">${TABS7.map(t=>`<button class="${V.tab===t?'on':''}" data-tab7="${t}">${t}</button>`).join('')}</div>`+emptyBox();
+  if(V.sub==='orders')return orderPage('我的購買','bo',OB);
   return `<div class="thcol" style="height:56px;display:flex;justify-content:flex-end;align-items:center;gap:14px;padding:0 16px;font-size:18px">💬 ⚙</div>`+
   blk('模式切換',`<div class="modes"><button class="on">🛒 買家模式</button><button data-goto="C0">🏪 賣家模式</button></div>`,'blk')+
   blk('頭像',`<div class="avrow"><span class="avbig">J</span><div><b style="font-size:17px">kk</b><div style="color:#999;font-size:12px">@janet1234</div></div></div>`,'blk')+
@@ -390,7 +416,7 @@ SC.myBuyer=()=>{
   blk('最近瀏覽',`<div class="rowh">最近瀏覽<a data-goto="D4">查看更多</a></div><div style="display:flex;gap:8px;padding:0 14px 14px;overflow:hidden">${PRODS.slice(0,3).map(p=>`<div style="flex:0 0 140px;height:140px;border-radius:10px;background:#F2F1EE;display:grid;place-items:center">${thumb(p.k,p.c,90)}</div>`).join('')}</div>`,'blk');
 };
 SC.mySeller=()=>{
-  if(V.sub==='orders')return hd('我的銷售','home')+`<div class="mtabs">${TABS7.map(t=>`<button class="${V.tab===t?'on':''}" data-tab7="${t}">${t}</button>`).join('')}</div>`+emptyBox();
+  if(V.sub==='orders')return orderPage('我的銷售','so',OS);
   return `<div class="thcol" style="height:56px;display:flex;justify-content:flex-end;align-items:center;gap:14px;padding:0 16px;font-size:18px">💬 ⚙</div>`+
   blk('模式切換',`<div class="modes"><button data-goto="B0">🛒 買家模式</button><button class="on">🏪 賣家模式</button></div>`,'blk')+
   blk('頭像與數據',`<div class="avrow"><span class="avbig">J</span><div><b style="font-size:17px">kk</b><div style="color:#999;font-size:12px">@janet1234</div></div></div><div class="stats"><div>商品數<b>0 件</b></div><div>商品售出<b>-</b></div><div>安心購通過<b>-</b></div><div>聊聊回覆<b>-</b></div></div>`,'blk')+
@@ -398,13 +424,56 @@ SC.mySeller=()=>{
   blk('我的銷售',`<div class="rowh">我的銷售<a data-orders="待付款">查看全部</a></div><div class="grid4" style="padding:4px 8px 10px">${['待付款','待出貨','鑑定中','已完成'].map(t=>`<button data-orders="${t}"><span class="ico">${{待付款:'💳',待出貨:'📦',鑑定中:'✓',已完成:'☑'}[t]}</span>${t}</button>`).join('')}</div>`,'blk')+
   blk('賣場管理',`<div class="rowh">賣場管理</div><div class="grid4" style="padding:4px 8px 14px"><button><span class="ico">$</span>金流開通</button><button><span class="ico">🏬</span>我的賣場</button><button><span class="ico">⚡</span>快速銷售</button><button><span class="ico">📋</span>活動報名</button></div>`,'blk');
 };
+/* ===== 滑頁元件：分頁列與內容同步，手指拖曳會跟著動 ===== */
+const PG={};
+function pagerTabs(key,names,cls){const i=PG[key]||0;return names.map((n,k)=>`<button class="${cls} ${k===i?'on':''}" data-pgtab="${key}" data-i="${k}">${n}</button>`).join('');}
+function pager(key,panels){const i=PG[key]||0;return `<div class="pager" data-pager="${key}"><div class="track" style="transform:translateX(${-i*100}%)">${panels.map(p=>`<div class="panel">${p}</div>`).join('')}</div></div>`;}
+function setPager(key,i,anim=true){const p=document.querySelector(`[data-pager="${key}"]`);if(!p)return;const n=p.querySelectorAll('.panel').length;i=Math.max(0,Math.min(n-1,i));PG[key]=i;
+  const tr=p.querySelector('.track');tr.style.transition=anim?'transform .28s ease':'none';tr.style.transform=`translateX(${-i*100}%)`;
+  document.querySelectorAll(`[data-pgtab="${key}"]`).forEach(b=>{const on=+b.dataset.i===i;b.classList.toggle('on',on);if(on)b.scrollIntoView({block:'nearest',inline:'center',behavior:anim?'smooth':'auto'});});
+  if(key==='bo'||key==='so')V.tab=TABS7[i];if(key==='home')V.cat=CATS[i];}
+/* ===== 訂單資料 ===== */
+const OB={ /* 買家 */
+ 待付款:[{who:'名品小舖',k:'bag',c:'#26272B',b:'CHANEL',t:'Classic Flap 中號 荔枝皮 金釦',p:185000,as:true,info:'⏰ 請於 23:41:08 內付款，逾時自動取消',btn:[['取消訂單',0],['立即付款',1]]},
+         {who:'錶藏',k:'watch',c:'#1F6F4A',b:'ROLEX',t:'Submariner 綠水鬼 126610LV',p:420399,as:true,bargain:true,info:'議價成立：原價 438,000 → 420,399・剩 11:02:30',btn:[['立即付款',1]]}],
+ 待出貨:[{who:'Lux 選物',k:'bag',c:'#A0652E',b:'HERMÈS',t:'Birkin 30 金棕 Togo',p:680000,as:true,info:'賣家將於 11/30 前寄到鑑定中心',btn:[['聯絡賣家',0],['查看訂單',0]]},
+         {who:'個人賣家 0441',k:'wallet',c:'#6B4A2B',b:'LOUIS VUITTON',t:'Monogram 拉鍊長夾',p:18500,as:false,info:'不需鑑定・賣家將直接寄給你',btn:[['聯絡賣家',0]]}],
+ 鑑定中:[{who:'名品小舖',k:'bag',c:'#202A44',b:'DIOR',t:'Lady Dior 中號 藤格紋',p:145000,as:true,step:2,info:'鑑定師正在檢查商品狀況',btn:[['查看鑑定進度',1]]}],
+ 待收貨:[{who:'錶藏',k:'watch',c:'#202A44',b:'ROLEX',t:'Explorer 124270',p:318000,as:true,info:'🚚 黑貓 9021-5520・配送中，預計明天送達',btn:[['查看物流',0],['確認收貨',1]]}],
+ 已完成:[{who:'名品小舖',k:'bag',c:'#2F3B2F',b:'GUCCI',t:'GG Marmont 鏈帶包',p:32000,as:true,info:'11/27 完成・附鑑定證書 #GS-2611-0091',btn:[['評價',0],['再買一次',1]]}],
+ 取消:[{who:'東京中古屋',k:'bag',c:'#6B4A2B',b:'LOUIS VUITTON',t:'Speedy 25 老花',p:38000,as:false,info:'逾時未付款，系統自動取消',btn:[['再買一次',0]]}],
+ '退貨／退款':[{who:'個人賣家 0102',k:'ring',c:'#C98F6B',b:'CARTIER',t:'Love 手環 18K 玫瑰金',p:210000,as:true,info:'鑑定不通過・全額退款處理中（3–5 個工作天）',btn:[['查看退款',0]]}]};
+const OS={ /* 賣家 */
+ 待付款:[{who:'買家 林**',k:'bag',c:'#26272B',b:'CHANEL',t:'Classic Flap 中號 荔枝皮 金釦',p:185000,as:true,info:'等待買家付款・剩 23:41:08',btn:[['聯絡買家',0]]}],
+ 待出貨:[{who:'買家 王**',k:'bag',c:'#A0652E',b:'HERMÈS',t:'Birkin 30 金棕 Togo',p:680000,as:true,info:'放心買：請於 48 小時內寄到鑑定中心',btn:[['列印寄件單',0],['填寫物流單號',1]]},
+         {who:'買家 李**',k:'wallet',c:'#6B4A2B',b:'LOUIS VUITTON',t:'Monogram 拉鍊長夾',p:18500,as:false,info:'不需鑑定：請於 48 小時內直接寄給買家',btn:[['填寫物流單號',1]]}],
+ 鑑定中:[{who:'買家 陳**',k:'bag',c:'#202A44',b:'DIOR',t:'Lady Dior 中號 藤格紋',p:145000,as:true,step:2,info:'平台鑑定中，通過後由平台寄給買家',btn:[['查看鑑定進度',0]]}],
+ 待收貨:[{who:'買家 張**',k:'watch',c:'#202A44',b:'ROLEX',t:'Explorer 124270',p:318000,as:true,info:'已寄出・等待買家確認收貨',btn:[['查看物流',0]]}],
+ 已完成:[{who:'買家 黃**',k:'bag',c:'#2F3B2F',b:'GUCCI',t:'GG Marmont 鏈帶包',p:32000,as:true,payout:'已撥款 NT$ 28,401（11/28）',info:'買家已確認收貨',btn:[['查看撥款',0]]},
+         {who:'買家 吳**',k:'bag',c:'#6B4A2B',b:'LOUIS VUITTON',t:'Neverfull MM 老花',p:42000,as:false,payout:'撥款處理中 NT$ 37,800',info:'鑑賞期結束，撥款處理中',btn:[['查看撥款',0]]}],
+ 取消:[{who:'買家 趙**',k:'bag',c:'#6B4A2B',b:'LOUIS VUITTON',t:'Speedy 25 老花',p:38000,as:false,info:'買家逾時未付款，訂單取消，商品已重新上架',btn:[]}],
+ '退貨／退款':[{who:'買家 黃**',k:'ring',c:'#C98F6B',b:'CARTIER',t:'Love 手環 18K 玫瑰金',p:210000,as:true,info:'鑑定不通過・商品退回中（黑貓 9001-8810）',btn:[['查看原因',0]]}]};
+const PILL={待付款:'#B45309',待出貨:'#2563EB',鑑定中:'#7C3AED',待收貨:'#0E7490',已完成:'#15803D',取消:'#6B7280','退貨／退款':'#B42318'};
+function ocard(o,st){
+  const steps=o.step?`<div class="ostep">${['送至平台','檢查狀況','鑑定真偽','出貨給買家'].map((s,i)=>`<div class="${i<o.step?'d':i===o.step?'n':''}"><i>${i<o.step?'✓':i+1}</i>${s}</div>`).join('')}</div>`:'';
+  return `<div class="ocard"><div class="oh"><b>${esc(o.who)}</b><span class="opill" style="color:${PILL[st]};background:${PILL[st]}14">${st}</span></div>
+  <div class="orow"><span class="oth">${thumb(o.k,o.c,52)}</span><div style="flex:1;min-width:0"><b style="font-size:12.5px">${o.b}</b>${o.as?'<span class="tag" style="position:static;margin-left:6px;font-size:9.5px">放心買</span>':''}${o.bargain?'<span class="tag" style="position:static;margin-left:4px;font-size:9.5px;background:#B45309">議價</span>':''}<div class="ot">${esc(o.t)}</div></div></div>
+  <div class="osum">共 1 件　合計 <b>${money(o.p)}</b></div>${o.payout?`<div class="oinfo" style="color:#15803D;background:#E7F6EC">💰 ${o.payout}</div>`:''}<div class="oinfo">${o.info}</div>${steps}
+  ${o.btn.length?`<div class="obtn">${o.btn.map(b=>`<button class="${b[1]?'p':''}" data-obtn="${b[0]}">${b[0]}</button>`).join('')}</div>`:''}</div>`;
+}
+function orderPage(title,key,DATA){
+  return hd(title,'home')+`<div class="mtabs">${pagerTabs(key,TABS7,'')}</div>`+
+   pager(key,TABS7.map(t=>{const L=DATA[t]||[];return L.length?`<div class="olist">${L.map(o=>ocard(o,t)).join('')}<div class="oend">— 已經到底了 —</div></div>`:emptyBox();}));
+}
+
 const CATS=['推薦','包包','配件','手錶','珠寶','服飾','其他'];
 function homeBody(){
-  const list=V.cat==='推薦'?PRODS:PRODS.filter(p=>p.cat===V.cat);
-  return blk('類別列',`<div class="cats">${CATS.map(c=>`<button class="${V.cat===c?'on':''}" data-cat="${c}">${c}</button>`).join('')}</div>`)+
+  PG.home=CATS.indexOf(V.cat);
+  return blk('類別列',`<div class="cats">${pagerTabs('home',CATS,'')}</div>`)+
    blk('排序列',`<div class="sort"><b style="color:#111">人氣</b><span>最新</span><span>價格</span><button class="f" data-sheet="filter">篩選${V.applied?`（已選 ${V.applied} 項）`:''}</button></div>`)+
-   (V.cat!=='推薦'?blk('熱門品牌',`<div class="rowh" style="padding-top:4px">${V.cat}熱門品牌</div><div class="brands">${['CHANEL','HERMÈS','LV','DIOR','GUCCI'].map(b=>`<span>${b}</span>`).join('')}</div>`):'')+
-   (list.length?blk('商品',`<div class="pgrid">${list.map(p=>card(p,PRODS.indexOf(p))).join('')}</div>`):`<div class="empty">這個分類還沒有商品<button class="mbtn" style="flex:0;padding:0 18px" data-cat="推薦">看看其他分類</button></div>`);
+   pager('home',CATS.map(cat=>{const list=cat==='推薦'?PRODS:PRODS.filter(p=>p.cat===cat);
+     return (cat!=='推薦'?`<div class="rowh" style="padding-top:4px">${cat}熱門品牌</div><div class="brands">${['CHANEL','HERMÈS','LV','DIOR','GUCCI'].map(b=>`<span>${b}</span>`).join('')}</div>`:'')+
+     (list.length?`<div class="pgrid">${list.map(p=>card(p,PRODS.indexOf(p))).join('')}</div>`:`<div class="empty">這個分類還沒有商品<button class="mbtn" style="flex:0;padding:0 18px" data-pgtab="home" data-i="0">看看其他分類</button></div>`);}));
 }
 SC.home=()=>`<div class="hd" style="justify-content:space-between"><b style="color:var(--th)">GOGOSELL</b><span style="font-size:12px;color:#999;font-weight:400">← 左右滑切換類別 →</span></div>`+homeBody();
 SC.filter=()=>SC.home();
@@ -439,8 +508,10 @@ SC.register=()=>`<div class="thcol" style="padding:22px 18px 18px"><b style="fon
  <button class="mbtn" style="width:100%;margin-top:20px" data-reg>下一步</button></div>`);
 SC.cart=()=>hd('購物車','B0')+emptyBox('購物車是空的')+blk('瀏覽記錄',`<div class="rowh" style="border-top:8px solid #f3f4f6">瀏覽記錄<a>清除</a></div>${PRODS.slice(0,3).map((p,i)=>`<div class="list"><span style="width:54px;height:54px;border-radius:8px;background:#F2F1EE;display:grid;place-items:center">${thumb(p.k,p.c,42)}</span><div style="flex:1"><b>${p.b}</b><div style="font-size:12px;color:#666">${esc(p.t.slice(0,16))}…</div><b>${money(p.p)}</b></div>${i===2?'<span class="sold">已售出</span>':'<button class="mbtn" style="flex:0;padding:0 10px;height:30px;font-size:12px">加入購物車</button>'}</div>`).join('')}`);
 SC.camera=()=>`<div class="hd"><span class="t" style="margin:0"><input class="inp" style="height:34px" placeholder="搜尋品牌、商品…"></span></div>`+blk('熱門搜尋',`<div class="pad"><div class="lbl" style="margin-top:0">熱門搜尋</div>${['CHANEL','HERMÈS','ROLEX','LV','CARTIER'].map(x=>`<span class="chip">${x}</span>`).join('')}</div>`)+blk('最近搜尋',`<div class="pad"><div class="lbl" style="margin-top:0">最近搜尋</div><div style="font-size:13px;color:#555;line-height:2">Classic Flap<br>綠水鬼</div><div style="font-size:11px;color:#aaa;margin-top:8px">「最新貼文」區塊已拿掉；不做 AI 相機搜圖</div></div>`);
-SC.favs=()=>hd('我的收藏','B0')+blk('分類標籤',`<div class="pad"><span class="chip on">全部（${V.favCount}）</span><span class="chip">包包</span><span class="chip">手錶</span><span class="chip">珠寶</span><div style="font-size:11px;color:#aaa">方案二：只用分類標籤，不放篩選（待老闆決定）</div></div>`)+
- blk('收藏商品',`<div class="pgrid">${PRODS.slice(0,4).map((p,i)=>card(p,i)).join('')}</div>`);
+const FCATS=['全部','包包','手錶','珠寶'];
+SC.favs=()=>{const F=PRODS.slice(0,4).map((p,i)=>[p,i]);
+ return hd('我的收藏','B0')+blk('分類標籤',`<div class="pad" style="padding-bottom:4px"><div class="fchips">${FCATS.map((c,k)=>`<button class="chip ${(PG.fav||0)===k?'on':''}" data-pgtab="fav" data-i="${k}">${c}（${c==='全部'?F.length:F.filter(([p])=>p.cat===c).length}）</button>`).join('')}</div><div style="font-size:11px;color:#aaa">方案二：只用分類標籤，不放篩選；可左右滑（待老闆決定）</div></div>`)+
+ pager('fav',FCATS.map(c=>{const L=F.filter(([p])=>c==='全部'||p.cat===c);return `<div class="pgrid">${L.map(([p,i])=>card(p,i)).join('')}</div>`;}));};
 SC.plus=()=>SC.mySeller();
 function plusSheet(){return `<div class="mask" data-close-sheet></div><div class="sheet"><div class="body" style="padding-top:18px"><div class="grid4" style="grid-template-columns:1fr 1fr"><button data-goto="C1"><span class="ico" style="width:52px;height:52px;font-size:22px">🛍</span>新上架</button><button><span class="ico" style="width:52px;height:52px;font-size:22px">✎</span>發貼文</button></div><div style="font-size:11px;color:#aaa;text-align:center;margin-top:8px">已拿掉「要發什麼」標題</div></div><div class="foot"><button class="mbtn ghost" data-close-sheet>取消</button></div></div>`;}
 const listHd=(t)=>`<div class="hd"><button class="bk" data-leave>←</button><span class="t">${t}</span></div>`;
@@ -551,10 +622,19 @@ $('#themes').addEventListener('click',e=>{const b=e.target.closest('[data-theme]
 $('#collab').onchange=render;
 let sx=null;
 $('#scr').addEventListener('pointerdown',e=>{sx=e.clientX;});
-$('#scr').addEventListener('pointerup',e=>{if(sx===null||!['B1'].includes(S.cur))return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)<50)return;
-  let i=CATS.indexOf(V.cat)+(dx<0?1:-1);i=Math.max(0,Math.min(CATS.length-1,i));V.cat=CATS[i];draw();});
+let PD=null,dragged=false;
+$('#scr').addEventListener('pointerdown',e=>{const p=e.target.closest('.pager');if(!p||e.target.closest('[contenteditable=true]'))return;
+  PD={x:e.clientX,y:e.clientY,p,key:p.dataset.pager,tr:p.querySelector('.track'),w:p.clientWidth,i:PG[p.dataset.pager]||0,drag:false};});
+$('#scr').addEventListener('pointermove',e=>{if(!PD)return;const dx=e.clientX-PD.x,dy=e.clientY-PD.y;
+  if(!PD.drag){if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)){PD.drag=true;try{PD.p.setPointerCapture(e.pointerId);}catch(_){}}else if(Math.abs(dy)>10){PD=null;return;}else return;}
+  const n=PD.p.querySelectorAll('.panel').length;let off=dx;if((PD.i===0&&dx>0)||(PD.i===n-1&&dx<0))off=dx/3;
+  PD.tr.style.transition='none';PD.tr.style.transform=`translateX(calc(${-PD.i*100}% + ${off}px))`;});
+function endDrag(e){if(!PD)return;const d=PD;PD=null;if(!d.drag)return;dragged=true;setTimeout(()=>dragged=false,50);
+  const dx=e.clientX-d.x;let i=d.i;if(Math.abs(dx)>d.w*0.18)i+=dx<0?1:-1;setPager(d.key,i);}
+$('#scr').addEventListener('pointerup',endDrag);$('#scr').addEventListener('pointercancel',endDrag);
 $('#tbar').addEventListener('click',e=>{const b=e.target.closest('[data-goto]');if(b)go(b.dataset.goto);});
 $('#scr').addEventListener('click',e=>{
+  if(dragged){e.stopPropagation();return;}
   if(e.target.closest('[contenteditable=true]')&&!e.target.closest('[data-be],[data-bk]'))return;
   {const be=e.target.closest('[data-be]');if(be){e.stopPropagation();e.preventDefault();const k=be.dataset.be,b=be.parentElement;
     const txt=el=>{const cl=el.cloneNode(true);cl.querySelectorAll('.bx,.be').forEach(n=>n.remove());cl.removeAttribute('contenteditable');cl.classList.remove('edited','removed');return cl;};
@@ -566,8 +646,9 @@ $('#scr').addEventListener('click',e=>{
   if(x=c('data-rmadd')){S.added=S.added.filter(b=>b.id!==x.dataset.rmadd);render();return;}
   if(x=c('data-fav')){e.stopPropagation();const i=+x.dataset.fav;V.fav[i]=!V.fav[i];V.favCount+=V.fav[i]?1:-1;draw();ptoast(V.fav[i]?'已收藏':'已取消收藏');return;}
   if(x=c('data-goto')){go(x.dataset.goto);return;}
-  if(x=c('data-orders')){V.sub='orders';V.tab=x.dataset.orders;draw();return;}
-  if(x=c('data-tab7')){V.tab=x.dataset.tab7;draw();return;}
+  if(x=c('data-orders')){V.sub='orders';V.tab=x.dataset.orders;const k=S.cur==='C0'?'so':'bo';PG[k]=TABS7.indexOf(V.tab);draw();setTimeout(()=>setPager(k,PG[k],false),0);return;}
+  if(x=c('data-pgtab')){setPager(x.dataset.pgtab,+x.dataset.i);return;}
+  if(x=c('data-obtn')){ptoast(x.dataset.obtn+'（示意）');return;}
   if(x=c('data-back')){if(V.sub){V.sub=null;draw();return;}const b=x.dataset.back;if(b&&b!=='home')go(b);return;}
   if(x=c('data-cat')){V.cat=x.dataset.cat;draw();return;}
   if(x=c('data-sheet')){V.sheet=x.dataset.sheet;draw();return;}
